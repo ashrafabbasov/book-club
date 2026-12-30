@@ -1,12 +1,208 @@
 <!DOCTYPE html>
 <html lang="en">
-	<head>
-		    <meta charset="UTF-8">
-		        <meta name="viewport" content="width=device-width, initial-scale=1">
-			    <title>Book Club</title>
-	</head>
-	<body>
-		    <h1>Book Club</h1>
-		        <p>Welcome to our book club!</p>
-	</body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Club Wrapped 2026</title>
+<style>
+  :root { --ink:#fff; }
+  * { box-sizing:border-box; margin:0; }
+  html,body { height:100%; background:#000; font-family: "Helvetica Neue", Inter, system-ui, sans-serif; color:var(--ink); }
+  main { height:100vh; overflow-y:scroll; scroll-snap-type:y mandatory; scroll-behavior:smooth; }
+  section { height:100vh; scroll-snap-align:start; position:relative; display:flex; flex-direction:column;
+    justify-content:center; align-items:center; text-align:center; padding:6vh 7vw; overflow:hidden; }
+  section > * { opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease; }
+  section.in > * { opacity:1; transform:none; }
+  section.in > *:nth-child(2){transition-delay:.15s} section.in > *:nth-child(3){transition-delay:.3s}
+  section.in > *:nth-child(4){transition-delay:.45s} section.in > *:nth-child(5){transition-delay:.6s}
+  .kicker { text-transform:uppercase; letter-spacing:.25em; font-size:clamp(.75rem,1.6vw,1rem); opacity:.8; margin-bottom:1.2rem; }
+  h1 { font-size:clamp(3rem,11vw,9rem); line-height:.95; letter-spacing:-.04em; font-weight:900; }
+  h2 { font-size:clamp(1.6rem,4.2vw,3.2rem); line-height:1.1; font-weight:800; letter-spacing:-.02em; max-width:18ch; }
+  .big { font-size:clamp(5rem,22vw,17rem); line-height:.9; font-weight:900; letter-spacing:-.05em; }
+  p.sub { font-size:clamp(1rem,2.2vw,1.5rem); max-width:34ch; margin-top:1.2rem; opacity:.92; line-height:1.35; }
+  small.note { position:absolute; bottom:3vh; font-size:.75rem; opacity:.65; max-width:60ch; }
+  .t1{background:linear-gradient(135deg,#7b2ff7,#f107a3)} .t2{background:linear-gradient(135deg,#ff7a18,#af002d)}
+  .t3{background:linear-gradient(135deg,#00c6ff,#0072ff)} .t4{background:linear-gradient(135deg,#11998e,#38ef7d);color:#06231c}
+  .t5{background:linear-gradient(135deg,#fceabb,#f8b500);color:#3a2500} .t6{background:linear-gradient(135deg,#232526,#8e0e00)}
+  .t7{background:linear-gradient(135deg,#ee9ca7,#ffdde1);color:#4a1022} .t8{background:linear-gradient(135deg,#1d2671,#c33764)}
+  .t9{background:linear-gradient(135deg,#0f2027,#2c5364)}
+  /* bars */
+  .bars { width:min(720px,100%); margin-top:2rem; text-align:left; }
+  .bar { margin:.7rem 0; } .bar b { font-size:1rem; display:flex; justify-content:space-between; margin-bottom:.25rem; }
+  .bar i { display:block; height:16px; border-radius:99px; background:rgba(255,255,255,.95); width:0; transition:width 1.2s cubic-bezier(.2,.8,.2,1); }
+  .in .bar i { width:var(--w); }
+  .bar.dark i { background:rgba(0,0,0,.75); }
+  /* timeline */
+  .timeline { position:relative; width:min(900px,100%); height:200px; margin-top:2.5rem; }
+  .timeline::before { content:""; position:absolute; left:0; right:0; top:50%; height:3px; background:currentColor; opacity:.5; }
+  .dot { position:absolute; top:50%; width:16px; height:16px; margin:-8px 0 0 -8px; border-radius:50%; background:currentColor; }
+  .dot span { position:absolute; left:50%; transform:translateX(-50%); font-size:.72rem; width:110px; line-height:1.2; font-weight:600; }
+  .dot.up span { bottom:24px; } .dot.down span { top:24px; }
+  /* cards */
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; width:min(960px,100%); margin-top:2rem; }
+  .card { background:rgba(255,255,255,.16); backdrop-filter:blur(6px); border-radius:20px; padding:1.2rem; text-align:left; }
+  .card .lbl { font-size:.7rem; text-transform:uppercase; letter-spacing:.18em; opacity:.75; }
+  .card .val { font-size:1.35rem; font-weight:800; margin-top:.35rem; line-height:1.15; }
+  .card .by { font-size:.85rem; opacity:.8; margin-top:.2rem; }
+  /* covers */
+  .covers { display:flex; flex-wrap:wrap; justify-content:center; gap:clamp(.6rem,1.6vw,1.4rem); margin-top:2rem; width:min(1100px,100%); }
+  .cover { width:clamp(90px,12.5vw,150px); aspect-ratio:2/3; border-radius:6px 10px 10px 6px; overflow:hidden; box-shadow:0 14px 34px rgba(0,0,0,.45);
+    background:var(--c); display:flex; align-items:center; justify-content:center; text-align:center; padding:.6rem; font-weight:800; font-size:.8rem; line-height:1.15; color:#fff;
+    transform:translateY(40px) rotate(var(--r)); opacity:0; transition:transform .8s cubic-bezier(.2,.8,.2,1) var(--d), opacity .8s ease var(--d); }
+  .in .cover { transform:rotate(var(--r)); opacity:1; }
+  .cover img { width:100%; height:100%; object-fit:cover; display:block; }
+  .cover.nocover { flex-direction:column; gap:.4rem; } .cover.nocover small { font-weight:500; opacity:.8; font-size:.65rem; }
+  /* shelf */
+  .shelf { display:flex; align-items:flex-end; gap:8px; margin-top:2.5rem; height:48vh; }
+  .spine { width:clamp(34px,7vw,74px); border-radius:6px 6px 2px 2px; display:flex; align-items:center; justify-content:center;
+    writing-mode:vertical-rl; font-weight:800; font-size:clamp(.7rem,1.5vw,1rem); padding:.6rem 0; box-shadow:0 10px 30px rgba(0,0,0,.35);
+    transform-origin:bottom; height:0; transition:height 1s cubic-bezier(.2,.8,.2,1); color:#fff; }
+  .in .spine { height:var(--h); }
+  /* nav */
+  nav { position:fixed; right:18px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:8px; z-index:5; }
+  nav a { width:9px; height:9px; border-radius:50%; background:#fff; opacity:.35; mix-blend-mode:difference; display:block; }
+  nav a.on { opacity:1; transform:scale(1.4); }
+  .hint { position:absolute; bottom:3vh; font-size:.8rem; opacity:.7; animation:b 1.6s infinite; }
+  @keyframes b { 50% { transform:translateY(6px); } }
+  .badge { display:inline-block; margin-top:1rem; padding:.3rem .8rem; border:1px dashed currentColor; border-radius:99px; font-size:.75rem; opacity:.8; }
+  @media (max-width:600px){ nav{display:none} .dot span{width:80px;font-size:.62rem} }
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main id="main"></main>
+
+<script>
+/* ============ CONFIG — edit me ============
+   pages = approximate English-edition page counts (they vary by edition).
+   members/ratings are PLACEHOLDERS — replace with your club's real scores (1–5). */
+const CLUB = "Book Club";
+const YEAR = 2026;
+const MEMBERS = ["Member A","Member B","Member C","Member D"];
+const BOOKS = [
+  { title:"Circe", short:"Circe", author:"Madeline Miller", year:2018, pages:393, lang:"English", translated:false, color:"#c2410c",
+    tags:["Mythology","Fantasy"], vibe:"Witch. Exile. Herbs.", ratings:[5,5,4,5] },
+  { title:"I Want to Die but I Want to Eat Tteokbokki", short:"Tteokbokki", author:"Baek Sehee", year:2018, pages:224, lang:"Korean", translated:true, translator:"Anton Hur", color:"#e11d48",
+    tags:["Memoir","Mental health","Food"], vibe:"Therapy transcripts & spicy rice cakes.", ratings:[4,5,3,4] },
+  { title:"Lie with Me", short:"Lie with Me", author:"Philippe Besson", year:2017, pages:170, lang:"French", translated:true, translator:"Molly Ringwald", color:"#0e7490",
+    tags:["Romance","Literary"], vibe:"A summer, a secret, 30 years of ache.", ratings:[4,4,5,3] },
+  { title:"Klara and the Sun", short:"Klara & the Sun", author:"Kazuo Ishiguro", year:2021, pages:303, lang:"English", translated:false, color:"#ca8a04",
+    tags:["Sci-fi","AI","Literary"], vibe:"A solar-powered robot with a lot of faith.", ratings:[5,4,4,5] },
+  { title:"Lula Dean's Little Library of Banned Books", short:"Lula Dean", author:"Kirsten Miller", year:2023, pages:352, lang:"English", translated:false, color:"#7c3aed",
+    tags:["Satire","Contemporary"], vibe:"Small town. Big drama. Free-library chaos.", ratings:[4,3,4,4] },
+  { title:"Short Stay in Hell", short:"Short Stay", author:"Steven L. Peck", year:2009, pages:110, lang:"English", translated:false, color:"#991b1b",
+    tags:["Afterlife","Sci-fi","Philosophy"], vibe:"Eternity in a very big library.", ratings:[3,5,4,2] },
+  { title:"Soyangri Book Kitchen", short:"Soyangri", author:"Kim Jee-hye", year:2025, pages:224, lang:"Korean", translated:true, translator:"Shanna Tan", color:"#15803d",
+    tags:["Cozy","Food","Healing"], vibe:"A village, a bookshop, a warm meal.", ratings:[4,4,5,5] },
+];
+const COVERS = {"Circe":"circe","Tteokbokki":"tteokbokki","Lie with Me":"lie","Klara & the Sun":"klara","Lula Dean":"lula","Short Stay":"shortstay","Soyangri":"soyangri"};
+const coverHTML = (b,i) => {
+  const st = `--c:${b.color};--r:${((i%3)-1)*2.5}deg;--d:${i*.12}s`;
+  const fallback = `<span>${b.title}<br><small>${b.author}</small></span>`;
+  return `<div class="cover" style="${st}"><img src="covers/${COVERS[b.short]}.jpg" alt="${b.title} cover" onerror="const c=this.parentNode;c.classList.add('nocover');c.innerHTML=this.dataset.fb" data-fb="${fallback.replace(/"/g,'&quot;')}"></div>`;
+};
+const WPP = 300;   // words per page (estimate)
+const WPM = 250;   // reading speed (estimate)
+/* ========================================= */
+
+const sum = a => a.reduce((x,y)=>x+y,0);
+const avg = a => sum(a)/a.length;
+const fmt = n => n.toLocaleString("en-US");
+const totalPages = sum(BOOKS.map(b=>b.pages));
+const words = totalPages*WPP;
+const hours = Math.round(words/WPM/60);
+BOOKS.forEach(b => { b.avg = avg(b.ratings); b.spread = Math.max(...b.ratings)-Math.min(...b.ratings); });
+const by = (k,dir=1) => [...BOOKS].sort((a,b)=>dir*(a[k]-b[k]));
+const longest = by("pages",-1)[0], shortest = by("pages")[0], oldest = by("year")[0], newest = by("year",-1)[0];
+const best = by("avg",-1)[0], low = by("avg")[0], divisive = by("spread",-1)[0];
+const translated = BOOKS.filter(b=>b.translated);
+const langs = [...new Set(BOOKS.map(b=>b.lang))];
+const tagCount = {}; BOOKS.forEach(b=>b.tags.forEach(t=>tagCount[t]=(tagCount[t]||0)+1));
+const topTags = Object.entries(tagCount).sort((a,b)=>b[1]-a[1]).slice(0,6);
+const memberAvg = MEMBERS.map((m,i)=>({m, a:avg(BOOKS.map(b=>b.ratings[i]))}));
+const harshest = [...memberAvg].sort((a,b)=>a.a-b.a)[0], kindest = [...memberAvg].sort((a,b)=>b.a-a.a)[0];
+const pagesPerDay = (totalPages/365).toFixed(1);
+const stackCm = (totalPages*0.0075*1).toFixed(0); // ~0.075mm... paper ≈ 0.075mm/leaf -> ~0.0075cm per page
+const yearsSpan = newest.year-oldest.year;
+
+const slides = [
+ { t:"t1", html:`<div class="kicker">${CLUB} presents</div><h1>Wrapped<br>${YEAR}</h1><p class="sub">Seven books. One year. Zero regrets (some regrets).</p><div class="hint">scroll ↓ or press →</div>` },
+
+ { t:"t8", html:`<div class="kicker">The lineup</div><h2>Our ${YEAR} shelf</h2><div class="covers">${BOOKS.map(coverHTML).join("")}</div>` },
+
+ { t:"t2", html:`<div class="kicker">This year we read</div><div class="big" data-count="${BOOKS.length}">0</div><h2>books together</h2><p class="sub">That's roughly one every ${(12/BOOKS.length).toFixed(1)} months — a very civilised pace.</p>` },
+
+ { t:"t3", html:`<div class="kicker">Page count</div><div class="big" data-count="${totalPages}" style="font-size:clamp(4rem,17vw,13rem)">0</div><h2>pages turned</h2><p class="sub">${pagesPerDay} pages a day, every day of ${YEAR}. Stacked flat, that's about ${stackCm} cm of paper.</p><small class="note">Page counts are approximate and vary by edition.</small>` },
+
+ { t:"t4", html:`<div class="kicker">If you read it all aloud…</div><div class="big" data-count="${hours}">0</div><h2>hours of reading</h2><p class="sub">≈ ${fmt(words)} words. That's ${(hours/24).toFixed(1)} full days — no sleep, no snacks, no tteokbokki.</p><small class="note">Estimate: ${WPP} words/page at ${WPM} wpm.</small>` },
+
+ { t:"t5", html:`<div class="kicker">Time travel</div><h2>Our oldest book is from ${oldest.year}. Our newest, ${newest.year}.</h2>
+   <div class="timeline">${[...BOOKS].sort((a,b)=>a.year-b.year).map((b,i)=>{
+     const left = ((b.year-oldest.year)/yearsSpan*92+4);
+     return `<div class="dot ${i%2?'up':'down'}" style="left:${left}%"><span>${b.short}<br>${b.year}</span></div>`;}).join("")}</div>
+   <p class="sub">A ${yearsSpan}-year span, from a philosophical afterlife novella to a brand-new cozy bookshop story.</p>` },
+
+ { t:"t3", html:`<div class="kicker">World tour</div><h2>${langs.length} languages. ${translated.length} of ${BOOKS.length} books in translation.</h2>
+   <div class="cards">${translated.map(b=>`<div class="card"><div class="lbl">${b.lang} → English</div><div class="val">${b.short}</div><div class="by">translated by ${b.translator}</div></div>`).join("")}</div>
+   <p class="sub">Fun one: <i>Lie with Me</i> was translated by actor Molly Ringwald.</p>` },
+
+ { t:"t6", html:`<div class="kicker">Our reading mood</div><h2>What the year felt like</h2>
+   <div class="bars">${topTags.map(([t,c])=>`<div class="bar"><b><span>${t}</span><span>${c} book${c>1?'s':''}</span></b><i style="--w:${c/topTags[0][1]*100}%"></i></div>`).join("")}</div>` },
+
+ { t:"t7", html:`<div class="kicker">Patterns we noticed</div><h2>The unofficial themes of ${YEAR}</h2>
+   <div class="cards">
+     <div class="card"><div class="lbl">Books about books</div><div class="val">3</div><div class="by">Lula Dean, Soyangri, Short Stay in Hell</div></div>
+     <div class="card"><div class="lbl">Food as emotional support</div><div class="val">2</div><div class="by">Tteokbokki &amp; Soyangri (both Korean!)</div></div>
+     <div class="card"><div class="lbl">Death / afterlife on the mind</div><div class="val">3</div><div class="by">Circe, Tteokbokki, Short Stay</div></div>
+     <div class="card"><div class="lbl">Non-human narrators</div><div class="val">2</div><div class="by">A witch-goddess &amp; a robot</div></div>
+   </div>
+   <small class="note">Totally scientific. Obviously.</small>` },
+
+ { t:"t8", html:`<div class="kicker">Superlatives</div><h2>Record books</h2>
+   <div class="cards">
+     <div class="card"><div class="lbl">Longest haul</div><div class="val">${longest.short}</div><div class="by">${longest.pages} pages</div></div>
+     <div class="card"><div class="lbl">One-sitting read</div><div class="val">${shortest.short}</div><div class="by">${shortest.pages} pages (${Math.round(shortest.pages*WPP/WPM/60*10)/10} hrs)</div></div>
+     <div class="card"><div class="lbl">Page ratio</div><div class="val">${(longest.pages/shortest.pages).toFixed(1)}×</div><div class="by">longest vs shortest</div></div>
+     <div class="card"><div class="lbl">Average book</div><div class="val">${Math.round(totalPages/BOOKS.length)} pp</div><div class="by">${BOOKS.length} books</div></div>
+   </div>` },
+
+ { t:"t9", html:`<div class="kicker">Prestige corner</div><h2>Fancy-pants facts</h2>
+   <div class="cards">
+     <div class="card"><div class="lbl">Nobel Prize</div><div class="val">Kazuo Ishiguro</div><div class="by">Literature, 2017 — <i>Klara and the Sun</i> is his first novel since</div></div>
+     <div class="card"><div class="lbl">Shortlisted</div><div class="val">Klara &amp; the Sun</div><div class="by">2021 Booker Prize</div></div>
+     <div class="card"><div class="lbl">Retelling</div><div class="val">Circe</div><div class="by">Built from a few lines of Homer's <i>Odyssey</i></div></div>
+   </div>` },
+
+ { t:"t8", html:`<div class="kicker">Your ${YEAR} shelf</div><h2>Sized by page count</h2>
+   <div class="shelf">${BOOKS.map(b=>`<div class="spine" style="--h:${Math.round(b.pages/longest.pages*100)}%;background:${b.color}">${b.short}</div>`).join("")}</div>
+   <p class="sub">${fmt(totalPages)} pages. ${BOOKS.length} books. One very good year.</p>` },
+
+ { t:"t1", html:`<div class="kicker">See you in ${YEAR+1}</div><h1>Keep<br>reading.</h1><p class="sub">Next up: nominate, argue, vote, snack.</p>` },
+];
+
+const main = document.getElementById("main"), nav = document.getElementById("nav");
+slides.forEach((s,i)=>{
+  const el = document.createElement("section"); el.className = s.t; el.innerHTML = s.html; el.id = "s"+i; main.appendChild(el);
+  const a = document.createElement("a"); a.href = "#s"+i; nav.appendChild(a);
+});
+const secs = [...document.querySelectorAll("section")], dots = [...nav.children];
+function count(el){
+  const n = +el.dataset.count, t0 = performance.now(), d = 1600;
+  (function f(t){ const p = Math.min(1,(t-t0)/d); el.textContent = fmt(Math.round(n*(1-Math.pow(1-p,3)))); if(p<1) requestAnimationFrame(f); })(t0);
+}
+const io = new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    e.target.classList.add("in");
+    e.target.querySelectorAll("[data-count]").forEach(count);
+    dots.forEach((d,i)=>d.classList.toggle("on", secs[i]===e.target));
+  } else e.target.classList.remove("in");
+}),{root:main,threshold:.6});
+secs.forEach(s=>io.observe(s));
+function go(d){ const i = secs.findIndex(s=>s.classList.contains("in")); secs[Math.max(0,Math.min(secs.length-1,(i<0?0:i)+d))].scrollIntoView(); }
+addEventListener("keydown",e=>{
+  if(["ArrowRight","ArrowDown","PageDown"," "].includes(e.key)){e.preventDefault();go(1)}
+  if(["ArrowLeft","ArrowUp","PageUp"].includes(e.key)){e.preventDefault();go(-1)}
+});
+</script>
+</body>
 </html>
